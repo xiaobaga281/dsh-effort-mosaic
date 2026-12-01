@@ -2,6 +2,20 @@
 
 按版本倒序。每条按「新增 / 修复 / 清理 / 架构 / 质量」归类；没有的分类省略。
 
+## 1.2.10 — 2026-12-01
+
+### 安全
+
+- **设置路由的写入边界**：`/effort-mosaic/settings` 的 `POST` 现在要求同源（`Origin` / `Sec-Fetch-Site`）、`application/json`，并带自定义头 `x-dsh-effort-mosaic: 1`；跨站简单请求、`text/plain` 和缺少自定义头的写入分别返回 `403 / 415 / 403`，`OPTIONS` 继续返回 `405`，跨站预检无法通过。`GET` 也加同源校验；兼容 HTTP/2 的 `:authority` 主机头。
+- **字段白名单只留一份**：删除客户端 `HOST_FIELDS` 副本，字段白名单只保留宿主 `FIELDS`；客户端 POST 的补丁由宿主按白名单过滤，避免两份列表后续增删时漂移。
+
+### 质量
+
+- 修正三处与实现不一致的注释：`lv` 实际是 0–1、`burstPower` 按每秒 3.0 衰减、`knobSize` 的兼容范围是 30–34（UI 仍只提供 30/34）。
+- `npm run check` 通过；ESLint `no-undef` / `no-unused-vars` / `no-unreachable` / `no-dupe-keys` / `no-duplicate-case` / `no-self-assign` 通过。
+- 隔离路由 mock 12 个场景通过：同源 GET 200、跨站 GET 403、`text/plain` 415、缺少自定义头 403、恶意 Origin 403、合法 JSON 200、HTTP/2 authority 200。
+- `git diff --check` 通过；`npm pack --dry-run` 仍为原 8 个文件，没有临时文件进入包。
+
 ## 1.2.9 — 2026-11-26
 
 ### 修复
