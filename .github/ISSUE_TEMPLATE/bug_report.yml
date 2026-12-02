@@ -1,0 +1,92 @@
+name: Bug 反馈
+description: 反馈 dsh-effort-mosaic 使用中遇到的问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: plugin-version
+    attributes:
+      label: 插件版本
+      description: 在扩展面板中查看 dsh-effort-mosaic 的版本号
+      placeholder: 例如 1.2.10
+    validations:
+      required: true
+  - type: dropdown
+    id: host-environment
+    attributes:
+      label: 宿主环境
+      options:
+        - Qoder
+        - VS Code
+    validations:
+      required: true
+  - type: input
+    id: host-version
+    attributes:
+      label: 宿主版本
+      placeholder: 例如 Qoder 0.8.x 或 VS Code 1.10x
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统
+      placeholder: 例如 Windows 11 23H2、macOS 14.5
+    validations:
+      required: true
+  - type: textarea
+    id: problem-description
+    attributes:
+      label: 问题描述
+      description: 简要说明你遇到的问题
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: 复现步骤
+      description: 请按顺序列出可以稳定复现该问题的步骤
+      placeholder: |
+        1. 打开 ...
+        2. 点击 ...
+        3. 出现 ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: 期望行为
+      description: 你期望发生什么
+    validations:
+      required: true
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: 实际行为
+      description: 实际发生了什么
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / 报错信息
+      description: 可粘贴控制台或日志输出，内容会自动格式化为代码块
+      render: shell
+    validations:
+      required: false
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图
+      description: 可拖拽上传截图，帮助更快定位问题
+    validations:
+      required: false
+  - type: checkboxes
+    id: latest-version
+    attributes:
+      label: 是否使用最新版本
+      options:
+        - label: 我已确认使用的是最新版本
+          required: false
+    validations:
+      required: false
