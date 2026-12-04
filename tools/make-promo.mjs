@@ -131,7 +131,6 @@ function track(opts) {
   const o = Object.assign({ width: 860, pct: 1, shape: "circle", size: 30, scatter: false }, opts);
   const knobW = I.knobWidthOf({ knobShape: o.shape, knobSize: o.size });
   const radius = I.knobRadiusOf({ knobShape: o.shape, knobSize: o.size });
-  const border = "1px solid " + pal.stops[0];
   const fillSurface = I.knobSurfaceOf({ knobShape: o.shape, knobFill: o.knobFill || "white" }, pal);
   const corner = o.shape === "circle" ? Math.round(o.size * 0.5)
     : o.shape === "rounded" ? Math.round(o.size * 0.06) : null;
@@ -159,7 +158,6 @@ function track(opts) {
     "--dem-knob-r:" + (knobW / 2) + "px",
     "--dem-knob-x:" + cx.toFixed(2) + "px",
     "--dem-knob-radius:" + radius,
-    "--dem-knob-border:" + border,
     "--dem-knob-fill:" + fillSurface,
     "--dem-fill-h:30px",
     "--dem-band-inset:0px",

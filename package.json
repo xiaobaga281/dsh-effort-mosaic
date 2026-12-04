@@ -1,6 +1,6 @@
 {
   "name": "dsh-effort-mosaic",
-  "version": "1.2.11",
+  "version": "1.2.12",
   "description": "把 DSH 模型菜单里的推理等级档位换成一条交互式滑轨：马赛克粒子墙、霓虹蓝紫软擦除、编排节点甩浪，三套风格可切换 / A reasoning-effort track for DeepSeek Harness with Mosaic, Neon, and Harness styles",
   "icon": "./icon.svg",
   "license": "MIT",
