@@ -2,6 +2,46 @@
 
 按版本倒序。每条按「新增 / 修复 / 清理 / 架构 / 质量」归类；没有的分类省略。
 
+## 1.2.11 — 2026-12-04
+
+### 新增
+
+- **全新 DSH 原生风格「编排（Harness）」**：新增第三套轨道风格（`railStyle: "harness"`），以 DSH 标志性的超椭圆节点队列与平滑二次贝塞尔光丝串联；`Off` 休眠静止，低/中档慢速轻微柔晃，切入最高档瞬间由滑块向左甩出带回弹的大波浪，停留期间波动频率提速并每隔数秒不定时自发余甩；完整兼容全部 5 种滑块形状、2 档尺寸、4 种填充、任意强调色、液态玻璃、Q 弹拖拽形变与 `prefers-reduced-motion`。
+- **重新设计插件详情页配置面板**：实时预览舞台顶置（含快速档位切换、`跟随 / 浅底 / 深底` 底板切换与当前风格专属重播按钮），改参数抬头即见；轨道风格升级为三栏纯 CSS 微缩视觉卡片；下方参数按「色彩与材质 / 滑块几何 / 分风格动效」结构化分组，仅展示当前轨道风格真实生效的控件。
+
+### 架构
+
+- **轨道引擎公共与分风格解耦**：抽取公共 `createRailLoop` 生命周期壳（统一托管 `IntersectionObserver` 离屏停帧、`document.hidden` 暂停与 `prefers-reduced-motion` 静态重绘），将马赛克（`createMosaicEngine`）、编排（`createHarnessEngine`）与纯 CSS 霓虹三套渲染逻辑清晰分离，各风格只挂载自身所需的 DOM / Canvas 层，并通过 `RAIL_META` 单点驱动能力与面板文案。
+
+- **Cordis 生命周期完整回收**：将样式注入、`document.documentElement` 的 `--dem-*` 根变量写入、`window`/`document` 跨上下文同步监听统一纳入 `apply(ctx)` 的 `ctx.effect()` 清理周期；在 DSH 热重载（HMR）或禁用/卸载插件时自动移除 `<style>`、清空根变量、解绑事件并拆除菜单桥，避免重复监听与样式残留。
+- **宿主设置脱离插件包目录落盘**：`lib/index.js` 优先将设置持久化到 `$DSH_HOME/plugin-data/dsh-effort-mosaic/settings.json`（自动识别 DSH `profiles/` 安装路径并从旧版 `lib/.settings.json` 迁移），避免插件升级/重装时覆盖包目录导致外观设置丢失；同时在宿主侧补齐非对象 JSON 拒绝（`400`）与全字段枚举/布尔/色值/范围校验。
+
+### 修复
+
+- **多插件共存防误伤**：`findEffortRow` 改为优先匹配多语言文案标签与行内档位名，仅在确认属于模型菜单时才回落第 2 项，避免误接管同卡片内其他插件的 2 项下拉菜单，也兼容其他插件往 `conversation.input.model.options` 插入额外菜单项；`SlotComponent` 的 `tintEffortText` 补齐 `textHasChipContext` 守卫，不再误染输入栏中其他插件的同名按钮文字。
+- **单档位模型 fail-open 与默认档刻度语义化**：模型声明的 `reasoning.efforts` 少于 2 档时不再接管为滑轨；12px 竖条刻度改为锚定模型真实声明的 `reasoning.defaultEffort`（未声明时回落第 2 档）。
+- **Radix 弹层键盘穿透与缩放坐标系对齐**：`onKeyDown` 拦截 `Enter` / `Space` 防止冒泡激活外层 `button[role="menuitem"]`，并补充 `PageUp` / `PageDown`；`readKnobGeom` 优先读取同属未缩放布局坐标系的 `offsetLeft / offsetWidth / clientHeight`，避开 Radix 弹层入场 `scale` 动画引起的几何偏位。
+- **配置面板与视觉缺陷修复**：
+  - 详情页 Hex 输入框拆为带本地草稿态的 `HexField` 并补充原生 `<input type="color">` 拾色器，解决无法退格编辑的问题；「最高档字符」自定义色同步开放 Hex 与拾色器；
+  - `syncTail` 改读 `viewSettingsRef.current`，修复预览中切换滑块形状/尺寸后粒子循环旧闭包覆写收口变量的问题；
+  - `neonGradientOf` 改为默认色字面值、换色走 HSL 相对色相旋转，避免暖色/极值强调色在 RGB 通道截断发平；
+  - `pullHostSettings` 改用 `Object.keys(data).length === 0` 判断空宿主配置，并在菜单由关转开、窗口聚焦与可见性恢复时节流同步；
+  - **宽轨道端点拉伸对侧超出预览框**：`deformTo` 的横向轨道拉伸由固定 `3.5%` 改为按像素封顶（`min(3.5%, 10px / width)`），配合预览卡片 `16px` 左右内边距，280px 菜单手感不变，600–900px 宽的详情页预览不再把对侧顶出容器边界。
+
+### 视觉与性能
+
+- **配置面板融入 DSH 深浅主题**：`.dem-cfg` 改为消费 `--dsw-alias-*` 令牌并保留安全浅色兜底，预览区新增「跟随 / 浅底 / 深底」底板切换；摘要行补充显示当前轨道风格。
+- **拖动实时预览与零每帧 React 重渲染**：拖动跨越档位中点时实时点亮对应刻度并同步预览行内档位名（松手再走无感写库）；拖动与吸附改为 `writeVisualPct` 直接写 DOM 变量与 `livePctRef`，消除高刷屏每帧 React 重渲染；移除 `.dem-cell` 全员 `will-change: transform, opacity`，补齐 `prefers-reduced-motion: reduce` 动效静默，并在 `document.hidden` 时跳过 `healTimer` 轮询。
+
+### 清理
+
+- 清理 `lib/client.js` 中关于 `settlePct`、`omega=22` 及重复 `viewSettings` 的过期注释，确认 `lib/client.js` 与 `lib/index.js` 无未使用的死函数。
+
+### 质量
+
+- `npm run check`、`git diff --check`、`node tools/make-promo.mjs` 通过。
+- 离线验证覆盖宿主路由安全边界（403/405/413/415/400/200 与 HTTP/2 `:authority`）、值域校验与 `$DSH_HOME` 持久化迁移、客户端 `ctx.effect` 零残留清理、部分宿主配置合并、霓虹 HSL 渐变多色不削波与 CSS 约束。
+
 ## 1.2.10 — 2026-12-01
 
 ### 安全

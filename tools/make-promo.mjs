@@ -49,6 +49,7 @@ await import(pathToFileURL("./lib/client.js").href);
 const I = captured.factory((n) => (n === "react" ? ReactStub
   : n === "react-dom" ? { createPortal: (x) => x } : (() => { throw new Error(n); })())).__internals;
 
+const PKG_VERSION = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 const CSS = I.CSS;
 const pal = I.paletteOf("#4A84FF");
 const ACCENT = "74,132,255";
@@ -323,7 +324,7 @@ h1 em{font-style:normal;color:#7da6ff}
 `;
 
 function head(index, label) {
-  return '<div class="hd"><div class="brand"><span class="logo">' + logoHtml + '</span><span>dsh-effort-mosaic</span><span class="ver">1.2.8</span></div>'
+  return '<div class="hd"><div class="brand"><span class="logo">' + logoHtml + '</span><span>dsh-effort-mosaic</span><span class="ver">' + PKG_VERSION + '</span></div>'
     + '<div class="hd-right"><span class="series">' + index + ' / 04</span><span class="hd-dot"></span><span>' + label + '</span></div></div>'
     + '<div class="rule"></div>';
 }
