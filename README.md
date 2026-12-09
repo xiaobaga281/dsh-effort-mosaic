@@ -3,13 +3,23 @@
 <p align="center">
   <a href="https://github.com/xiaobaga281/dsh-effort-mosaic/releases/latest"><img src="https://img.shields.io/github/v/release/xiaobaga281/dsh-effort-mosaic?color=4a84ff&label=release" alt="release"></a>
   <a href="https://github.com/xiaobaga281/dsh-effort-mosaic/blob/main/LICENSE"><img src="https://img.shields.io/github/license/xiaobaga281/dsh-effort-mosaic?color=4a84ff" alt="license"></a>
-  <img src="https://img.shields.io/badge/platform-DSH%20Desktop-4a84ff" alt="platform">
+  <img src="https://img.shields.io/badge/profile-web-4a84ff" alt="web profile">
   <img src="https://img.shields.io/badge/dependencies-0-4a84ff" alt="zero dependencies">
 </p>
 
-<p align="center">把 DSH 模型菜单里的「推理等级」那一行，换成一条能拖、能弹、能读的滑轨。</p>
+<p align="center">
+  DSH 推理等级滑轨插件：把模型菜单里的推理等级档位行，换成可拖动、松手吸附、最高档高亮的轨道。
+</p>
 
-档位不写死：跟随当前模型在 `reasoning.efforts` 里声明的档位；模型没声明就不接管这一行。最高档时，输入框胶囊里的档位名会染成强调色。
+`dsh-effort-mosaic` 跟随当前模型在 `reasoning.efforts` 里声明的档位；模型没有声明档位时不接管该行。三套轨道风格、强调色、滑块形状与填充都可以在插件设置面板里实时预览和调整。
+
+## 卖点速览
+
+- **三套轨道风格**：马赛克像素粒子墙、霓虹极光软擦除、编排节点光链甩浪。
+- **可拖动滑轨**：自由跟手，松手吸附到最近档位；支持点击轨道和方向键换档。
+- **最高档高亮**：最高档时输入框胶囊档位名使用强调色。
+- **外观自定义**：滑块形状、大小、填充、轨道粒子、点亮动画和强调色均可配置。
+- **零运行时依赖**：无构建步骤；设置持久化到插件数据目录，升级或重装不丢失外观。
 
 ## 三套风格
 
@@ -43,14 +53,25 @@
 
 ## 安装
 
+### Web profile
+
 ```sh
 dsh plugin --profile web add dsh-effort-mosaic
 ```
 
-桌面端：设置 → 插件 → 添加插件，填 `dsh-effort-mosaic` 或仓库地址 `https://github.com/xiaobaga281/dsh-effort-mosaic`。
-卸载：`dsh plugin --profile web remove dsh-effort-mosaic`。
+### 桌面应用手动安装
 
-**要求**：DSH Desktop `0.2.1-rc.3` 及以上。零运行时依赖、无构建步骤；改过 `lib/client.js` 必须**整进程重启**才生效（宿主按 bundle 计算 `rev`，只刷新页面会继续请求旧版本）。
+在 DSH 桌面应用中进入 **设置 → 插件 → 添加插件**，填写包名 `dsh-effort-mosaic`，或仓库地址 `https://github.com/xiaobaga281/dsh-effort-mosaic`。
+
+卸载 Web profile：
+
+```sh
+dsh plugin --profile web remove dsh-effort-mosaic
+```
+
+**版本要求**：DSH `0.2.1-rc.3` 及以上。修改 `lib/client.js` 后需要整进程重启；只刷新页面会继续请求旧版本。
+
+> 说明：`package.json` 当前声明 `dsh.client.platform = web`。桌面应用若通过 Web 界面加载本插件，可按上面的手动方式添加；桌面 CLI profile 的支持情况需要在实际 DSH 版本里核实后再写进 README。
 
 ## 交互
 
@@ -119,6 +140,11 @@ icon.svg             插件图标
 - **1.2.14** — 换强调色后颜色流转更自然；修复霓虹拖到最右端松手丢擦除、开启「减少动态效果」时霓虹擦除仍在播；宣传图换新版。
 - **1.2.13** — 移除轨道上的发丝白线与斜向反光，玻璃更通透。
 - **1.2.12** — 刻度与轨道同步形变，端点阻力改为非线性橡皮筋，拖拽 / 点亮 / 卸载竞态加固。
+
+## 反馈
+
+- Issues：https://github.com/xiaobaga281/dsh-effort-mosaic/issues
+- npm：https://www.npmjs.com/package/dsh-effort-mosaic
 
 ## 兼容性
 
