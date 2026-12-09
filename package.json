@@ -1,7 +1,7 @@
 {
   "name": "dsh-effort-mosaic",
   "version": "1.2.14",
-  "description": "把 DSH 模型菜单里的推理等级档位换成一条交互式滑轨：马赛克粒子墙、霓虹蓝紫软擦除、编排节点甩浪，三套风格可切换 / A reasoning-effort track for DeepSeek Harness with Mosaic, Neon, and Harness styles",
+  "description": "DSH reasoning-effort slider: draggable effort track with Mosaic, Neon, and Harness styles, top-level highlight, and customizable accent color / DSH 推理等级滑轨：马赛克、霓虹、编排三套风格，最高档高亮，强调色可自定义",
   "icon": "./icon.svg",
   "license": "MIT",
   "repository": {
@@ -33,8 +33,16 @@
     "dsh-plugin",
     "deepseek-harness",
     "reasoning-effort",
+    "reasoning-level",
+    "reasoning-level-slider",
+    "reasoning level slider",
+    "effort slider",
+    "effort track",
+    "DeepSeek Harness plugin",
     "slider",
-    "ui"
+    "ui",
+    "mosaic",
+    "theme"
   ],
   "engines": {
     "node": ">=22",
