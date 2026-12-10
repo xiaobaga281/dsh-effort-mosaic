@@ -128,7 +128,7 @@ icon.svg             插件图标
 
 ## 反馈
 
-有想法、发现 bug、或者想提建议，都欢迎发邮件到 <2561627968@qq.com>。不想发邮件的话，直接在 [Issues](https://github.com/xiaobaga281/dsh-effort-mosaic/issues) 里开一条也行。
+有想法、发现 bug、或者想提建议，都欢迎加 QQ：2121038621。不想加 QQ 的话，直接在 [Issues](https://github.com/xiaobaga281/dsh-effort-mosaic/issues) 里开一条也行。
 
 ## 许可
 
