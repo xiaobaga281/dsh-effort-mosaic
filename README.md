@@ -3,23 +3,13 @@
 <p align="center">
   <a href="https://github.com/xiaobaga281/dsh-effort-mosaic/releases/latest"><img src="https://img.shields.io/github/v/release/xiaobaga281/dsh-effort-mosaic?color=4a84ff&label=release" alt="release"></a>
   <a href="https://github.com/xiaobaga281/dsh-effort-mosaic/blob/main/LICENSE"><img src="https://img.shields.io/github/license/xiaobaga281/dsh-effort-mosaic?color=4a84ff" alt="license"></a>
-  <img src="https://img.shields.io/badge/profile-web-4a84ff" alt="web profile">
+  <img src="https://img.shields.io/badge/platform-DSH%20Desktop-4a84ff" alt="platform">
   <img src="https://img.shields.io/badge/dependencies-0-4a84ff" alt="zero dependencies">
 </p>
 
-<p align="center">
-  DSH 推理等级滑轨插件：把模型菜单里的推理等级档位行，换成可拖动、松手吸附、最高档高亮的轨道。
-</p>
+<p align="center">把 DSH 模型菜单里的「推理等级」那一行，换成一条能拖、能弹、能读的滑轨。</p>
 
-`dsh-effort-mosaic` 跟随当前模型在 `reasoning.efforts` 里声明的档位；模型没有声明档位时不接管该行。三套轨道风格、强调色、滑块形状与填充都可以在插件设置面板里实时预览和调整。
-
-## 卖点速览
-
-- **三套轨道风格**：马赛克像素粒子墙、霓虹极光软擦除、编排节点光链甩浪。
-- **可拖动滑轨**：自由跟手，松手吸附到最近档位；支持点击轨道和方向键换档。
-- **最高档高亮**：最高档时输入框胶囊档位名使用强调色。
-- **外观自定义**：滑块形状、大小、填充、轨道粒子、点亮动画和强调色均可配置。
-- **零运行时依赖**：无构建步骤；设置持久化到插件数据目录，升级或重装不丢失外观。
+档位不写死：跟随当前模型在 `reasoning.efforts` 里声明的档位；模型没声明就不接管这一行。最高档时，输入框胶囊里的档位名会染成强调色。
 
 ## 三套风格
 
@@ -27,7 +17,7 @@
 |---|---|---|
 | **马赛克**（默认） | 像素方块墙：贴着滑块那一段严丝合缝，越往左越早脱离网格、漂散淡出 | 四套点亮动画 + 四套粒子越界 |
 | **霓虹** | 平涂强调色的胶囊轨道 | 96px 软边盖板向左擦除，揭开四团柔雾云交融的丝绸极光 + 滑块火星 + 24 颗双层星尘 |
-| **编排** | 深海蓝实底 + 超椭圆节点光链，节点即档位刻度 | 滑块甩出带极光波幕的大波浪，停留期间高频波动并不定时余甩 |
+| **编排** | 深海蓝实底 + 超椭圆节点光链，节点即档位刻度 | 滑块甩出带极光波幕的大波浪，波峰甩出音符，停留期间高频波动并不定时余甩 |
 
 三套共用同一套手感：液态玻璃、Q 弹端点形变、5 种滑块 × 2 档尺寸 × 4 种填充、任意强调色。
 
@@ -53,25 +43,14 @@
 
 ## 安装
 
-### Web profile
-
 ```sh
 dsh plugin --profile web add dsh-effort-mosaic
 ```
 
-### 桌面应用手动安装
+桌面端：设置 → 插件 → 添加插件，填 `dsh-effort-mosaic` 或仓库地址 `https://github.com/xiaobaga281/dsh-effort-mosaic`。
+卸载：`dsh plugin --profile web remove dsh-effort-mosaic`。
 
-在 DSH 桌面应用中进入 **设置 → 插件 → 添加插件**，填写包名 `dsh-effort-mosaic`，或仓库地址 `https://github.com/xiaobaga281/dsh-effort-mosaic`。
-
-卸载 Web profile：
-
-```sh
-dsh plugin --profile web remove dsh-effort-mosaic
-```
-
-**版本要求**：DSH `0.2.1-rc.3` 及以上。修改 `lib/client.js` 后需要整进程重启；只刷新页面会继续请求旧版本。
-
-> 说明：`package.json` 当前声明 `dsh.client.platform = web`。桌面应用若通过 Web 界面加载本插件，可按上面的手动方式添加；桌面 CLI profile 的支持情况需要在实际 DSH 版本里核实后再写进 README。
+**要求**：DSH Desktop `0.2.1-rc.3` 及以上。零运行时依赖、无构建步骤；改过 `lib/client.js` 必须**整进程重启**才生效（宿主按 bundle 计算 `rev`，只刷新页面会继续请求旧版本）。
 
 ## 交互
 
@@ -101,10 +80,11 @@ dsh plugin --profile web remove dsh-effort-mosaic
 | 滑块填充 | 白瓷 / 染色 / 强调色 / 磨砂 | 白瓷 |
 | 点亮样式 · 强度 · 速度 | 能量波 / 扫描线 / 爆散 / 呼吸 · 0.4–1.8× · 0.6–1.4× | 能量波 · 1.0× · 1.0× |
 | 粒子越界 · 动画 · 幅度 | 关 / 仅最高档 / 全档位 · 飞沫 / 飘散 / 坠落 / 潮汐 · 0.4–2.4× | 仅最高档 · 飞沫 · 1.6× |
+| 波峰音符（编排） | 开 / 关 | 开 |
 
-面板只展示当前风格真实生效的控件：切到霓虹或编排后「粒子越界」整组收起，编排下隐藏「点亮样式」并把「甩浪幅度 / 波动速度」映射到同一组强度 / 速度。
+面板只展示当前风格真实生效的控件：切到霓虹或编排后「粒子越界」整组收起，编排下隐藏「点亮样式」并把「甩浪幅度 / 波动速度」映射到同一组强度 / 速度；「波峰音符」只在编排下出现，关掉后甩浪与波幕照旧，只是不再从波峰甩出音符。
 
-**配色怎么跟着强调色走**：默认 `#4A84FF` 一律取设计稿字面值，逐像素与设计稿一致。换色后按四个角色重新取色——主色保留强调色自己的色相、邻色取 ±45° 且避开黄绿浑浊带、高光固定一条近白冰带、深底往邻色方向压暗；填充渐变的浅端再向邻色漂一点色相。所以换任何强调色都有一对同侧邻色和一条保得住的明暗阶梯，不会像"整体旋转一套色板"那样把邻色甩进黄绿带、或把四团云压成一片灰。
+**配色怎么跟着强调色走**：默认 `#4A84FF` 一律取定稿字面值，逐像素与定稿一致。换色后按四个角色重新取色——主色保留强调色自己的色相、邻色取 ±45° 且避开黄绿浑浊带、高光固定一条近白冰带、深底往邻色方向压暗；填充渐变的浅端再向邻色漂一点色相。所以换任何强调色都有一对同侧邻色和一条保得住的明暗阶梯，不会像"整体旋转一套色板"那样把邻色甩进黄绿带、或把四团云压成一片灰。
 
 设置经宿主路由持久化到 `$DSH_HOME/plugin-data/dsh-effort-mosaic/settings.json`（脱离包目录，升级 / 重装不丢外观）并同步到 `localStorage`。
 
@@ -137,14 +117,10 @@ icon.svg             插件图标
 
 完整记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
+- **1.2.15** — 编排波峰甩出的粒子换成音符（新增「波峰音符」开关）；编排色轨换实现，去掉左端那道竖着的色阶；修好最高档外发光在圆角处鼓包、编排左端玻璃边偏宽；霓虹星尘提速。
 - **1.2.14** — 换强调色后颜色流转更自然；修复霓虹拖到最右端松手丢擦除、开启「减少动态效果」时霓虹擦除仍在播；宣传图换新版。
 - **1.2.13** — 移除轨道上的发丝白线与斜向反光，玻璃更通透。
 - **1.2.12** — 刻度与轨道同步形变，端点阻力改为非线性橡皮筋，拖拽 / 点亮 / 卸载竞态加固。
-
-## 反馈
-
-- Issues：https://github.com/xiaobaga281/dsh-effort-mosaic/issues
-- npm：https://www.npmjs.com/package/dsh-effort-mosaic
 
 ## 兼容性
 

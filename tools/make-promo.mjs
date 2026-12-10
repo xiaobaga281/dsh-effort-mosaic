@@ -191,7 +191,7 @@ function track(opts) {
 function neonDustHtml() {
   let out = "";
   for (let i = 0; i < 16; i += 1) {
-    const dur = 5.4 + 3.6 * rnd(i, 7);
+    const dur = 3.6 + 2.4 * rnd(i, 7);
     out += '<i class="dem-codex-star--micro" style="--y:' + (14 + 72 * rnd(i, 23)).toFixed(1)
       + "%;--sz:" + (0.85 + 0.50 * rnd(i, 12)).toFixed(2)
       + "px;--dur:" + dur.toFixed(2)
@@ -200,7 +200,7 @@ function neonDustHtml() {
       + "s;--td:" + (-3.0 * rnd(i, 13)).toFixed(2) + 's"></i>';
   }
   for (let j = 0; j < 8; j += 1) {
-    const dur = 3.4 + 2.4 * rnd(j + 40, 7);
+    const dur = 2.3 + 1.6 * rnd(j + 40, 7);
     out += '<i class="dem-codex-star--spark" style="--y:' + (18 + 64 * rnd(j + 40, 23)).toFixed(1)
       + "%;--sz:" + (1.35 + 0.55 * rnd(j + 40, 12)).toFixed(2)
       + "px;--dur:" + dur.toFixed(2)
@@ -416,7 +416,7 @@ const accent = doc({
     + "<h1>换任何强调色，<em>流转都好看</em></h1>"
     + '<p class="sub">主色保留你的色相 · 邻色取 ±45° 且避开黄绿浑浊带 · 高光固定一条近白冰带 · 深底往邻色方向压暗。</p>'
     + '<div class="rows">' + accentRows + "</div>"
-    + '<div class="legend"><span>每行四格 = 深底 / 主色 / 邻色 / 高光</span><span>默认蓝仍逐字取设计稿原值</span></div>',
+    + '<div class="legend"><span>每行四格 = 深底 / 主色 / 邻色 / 高光</span><span>默认蓝仍逐字取定稿原值</span></div>',
 });
 
 /* ────────────────────────────── 03 · 拖拽形变 ────────────────────────────── */
