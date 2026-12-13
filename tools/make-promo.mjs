@@ -23,35 +23,17 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const fakeEl = () => ({
-  style: {}, dataset: {}, children: [], firstChild: null, isConnected: true, textContent: "",
-  appendChild(c) { this.children.push(c); this.firstChild = this.children[0]; return c; },
-  removeChild(c) { const i = this.children.indexOf(c); if (i >= 0) this.children.splice(i, 1); return c; },
-  querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, removeEventListener() {},
-  setAttribute() {}, getAttribute: () => null,
-  getBoundingClientRect: () => ({ left: 0, top: 0, width: 300, height: 30, right: 300, bottom: 30 }),
-  closest: () => null,
-});
-const ReactStub = {
-  Fragment: Symbol("F"), createElement: () => null,
-  useRef: (v) => ({ current: v }),
-  useState: (v) => [typeof v === "function" ? v() : v, () => {}],
-  useEffect: () => {}, useSyncExternalStore: (_s, g) => g(),
-};
-let captured = null;
-globalThis.window = {
-  __ModuleLoader__: { load: (m) => { captured = m; } },
-  requestAnimationFrame: () => 0, cancelAnimationFrame: () => {},
-  setTimeout, clearTimeout, matchMedia: () => ({ matches: false }),
-};
-globalThis.document = {
-  createElement: fakeEl, querySelector: () => null, querySelectorAll: () => [],
-  head: fakeEl(), body: fakeEl(), addEventListener() {},
-};
+// 宣传页只调用纯函数与 Canvas 引擎，无需挂载 React 组件。
+function promoRequire(name) {
+  if (name === "react") return { createElement: () => null };
+  if (name === "react-dom") return {};
+  throw new Error(name);
+}
+let captured;
+globalThis.window = { __ModuleLoader__: { load(m) { captured = m; } } };
 globalThis.__DEM_TEST_HOOK__ = true;
 await import(pathToFileURL("./lib/client.js").href);
-const I = captured.factory((n) => (n === "react" ? ReactStub
-  : n === "react-dom" ? { createPortal: (x) => x } : (() => { throw new Error(n); })())).__internals;
+const I = captured.factory(promoRequire).__internals;
 
 const CSS = I.CSS;
 const DEFAULT_ACCENT = "#4A84FF";
@@ -271,18 +253,10 @@ function harnessTrack(opts) {
 /** 页面里跑真引擎：把 lib/client.js 原样内联，用同一套桩拿到 __internals，再逐条挂引擎。 */
 const CLIENT_SRC = fs.readFileSync("./lib/client.js", "utf8").replace(/<\/script/gi, "<\\/script");
 const HARNESS_BOOT = '<script>window.__DEM_TEST_HOOK__ = true;'
-  + 'window.__ModuleLoader__ = { load: function (m) { window.__DEM_MOD = m; } };<\/script>'
-  + "<script>" + CLIENT_SRC + "<\/script>"
+  + 'window.__ModuleLoader__ = { load: function (m) { window.__DEM_MOD = m; } };</script>'
+  + "<script>" + CLIENT_SRC + "</script>"
   + "<script>(function () {"
-  + "var ReactStub = { Fragment: 0, createElement: function () { return null; },"
-  + " useRef: function (v) { return { current: v }; },"
-  + " useState: function (v) { return [typeof v === 'function' ? v() : v, function () {}]; },"
-  + " useEffect: function () {}, useSyncExternalStore: function (_s, g) { return g(); } };"
-  + "var I = window.__DEM_MOD.factory(function (n) {"
-  + " if (n === 'react') return ReactStub;"
-  + " if (n === 'react-dom') return { createPortal: function (x) { return x; } };"
-  + " throw new Error(n);"
-  + "}).__internals;"
+  + "var I = window.__DEM_MOD.factory(" + promoRequire.toString() + ").__internals;"
   + "Array.prototype.forEach.call(document.querySelectorAll(\".dem-track[data-rail='harness']\"), function (track) {"
   + " var canvas = track.querySelector('.dem-harness-canvas');"
   + " var knob = track.querySelector('.dem-knob');"
@@ -301,7 +275,7 @@ const HARNESS_BOOT = '<script>window.__DEM_TEST_HOOK__ = true;'
   + " });"
   + " if (top) window.setTimeout(function () { engine.triggerBurst(); }, 2300);"
   + "});"
-  + "})();<\/script>";
+  + "})();</script>";
 
 /** 换色图里那一排角色色：深底 / 主色 / 邻色 / 高光，全部来自真实派生函数。 */
 function roleChipsHtml(accent) {
