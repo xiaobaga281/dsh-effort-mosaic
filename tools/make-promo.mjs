@@ -158,7 +158,7 @@ function track(opts) {
   const g = geomOf(o);
   const vars = baseVars(o, pal, g).concat(deformVars(o, g.mosaicW)).join(";");
   const dragAttr = o.deform ? ' data-dragging="1" data-measured="1"' : "";
-  const burstAttr = o.burst ? ' data-burst="1" data-burst-style="scan"' : "";
+  const burstAttr = o.burst ? ' data-burst="1" data-halo="1" data-burst-style="scan"' : "";
   const glassAttr = o.glass === false ? ' data-glass="0"' : ' data-glass="1"';
   return '<div class="stage-vars" style="' + vars + '"><div class="dem-track" data-rail="mosaic" data-knob-shape="' + o.shape + '"' + glassAttr + dragAttr + burstAttr + ' style="width:' + o.width + 'px;--dem-track-radius:' + I.trackRadiusOf({ knobShape: o.shape, knobSize: o.size }) + '">'
     + '<div class="dem-fill" style="width:' + g.fillW.toFixed(2) + 'px"></div>'
