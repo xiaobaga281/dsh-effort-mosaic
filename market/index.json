@@ -1,0 +1,403 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Effort Mosaic Index",
+    "zh": "推理等级滑轨插件索引"
+  },
+  "description": {
+    "en": "Plugin index for dsh-effort-mosaic. Every version is installed and updated from a pinned GitHub commit, without relying on npm.",
+    "zh": "dsh-effort-mosaic 的插件索引。所有版本都从固定的 GitHub 提交安装与更新，不依赖 npm。"
+  },
+  "metadata": {
+    "categories": {
+      "ui": {
+        "title": {
+          "en": "UI",
+          "zh": "界面"
+        }
+      }
+    },
+    "labels": {
+      "slider": {
+        "title": {
+          "en": "Slider",
+          "zh": "滑轨"
+        }
+      },
+      "reasoning-effort": {
+        "title": {
+          "en": "Reasoning Effort",
+          "zh": "推理等级"
+        }
+      },
+      "animation": {
+        "title": {
+          "en": "Animation",
+          "zh": "动画"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-effort-mosaic",
+      "title": {
+        "en": "Effort Mosaic",
+        "zh": "推理等级滑轨"
+      },
+      "description": {
+        "en": "Replaces the DSH model-menu reasoning-effort row with a continuous track in three switchable styles: Mosaic, Neon (Stardust & Mobius), and Harness.",
+        "zh": "把 DSH 模型菜单里的推理等级档位换成一条交互式滑轨：马赛克粒子墙与激光点阵、霓虹流光星尘与紫韵莫比乌斯、编排节点甩浪与波峰符号，三套风格可切换。"
+      },
+      "icon": "icon.svg",
+      "author": "xiaobaga281",
+      "homepage": "https://github.com/xiaobaga281/dsh-effort-mosaic#readme",
+      "repository": {
+        "url": "https://github.com/xiaobaga281/dsh-effort-mosaic"
+      },
+      "metadata": {
+        "category": "ui",
+        "labels": [
+          "slider",
+          "reasoning-effort",
+          "animation"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.3.4",
+          "publishTimestamp": 1798067506,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "c7123098abbf9614b2dffb8ece9600845425a327"
+          }
+        },
+        {
+          "version": "1.3.3",
+          "publishTimestamp": 1797919119,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "03437e597be185e469e2163f9bbbfa0fd2b25d65"
+          }
+        },
+        {
+          "version": "1.3.2",
+          "publishTimestamp": 1797895298,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "2a052004b720cfc8f2d168a5de2c718e2310cd6c"
+          }
+        },
+        {
+          "version": "1.3.1",
+          "publishTimestamp": 1797870507,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "a5bc988cea044f05ecac0cd8a914c94ade753a8f"
+          }
+        },
+        {
+          "version": "1.3.0",
+          "publishTimestamp": 1797858901,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "31313a8c3417fa9bdf8cd8cfda34711035d997f3"
+          }
+        },
+        {
+          "version": "1.2.17",
+          "publishTimestamp": 1797208215,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "311ddb85c8a4961676aa3dc708d0df3e390c3779"
+          }
+        },
+        {
+          "version": "1.2.16",
+          "publishTimestamp": 1797158520,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "8b92c44c4be62b910e8adf5d898446a26018c55a"
+          }
+        },
+        {
+          "version": "1.2.15",
+          "publishTimestamp": 1796912282,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "c9e8ed8257f4dc8a81d9abf2c000e2e2a0ab4e1b"
+          }
+        },
+        {
+          "version": "1.2.14",
+          "publishTimestamp": 1796819603,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "a091ef5c5b4761013d4485489b52582af356132d"
+          }
+        },
+        {
+          "version": "1.2.13",
+          "publishTimestamp": 1796396588,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "47114f1ef7375a2d295dfc0388b3a67647e002b1"
+          }
+        },
+        {
+          "version": "1.2.12",
+          "publishTimestamp": 1796395859,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "5791e31a0a5fa9d77e68343911c09b4247ebdad8"
+          }
+        },
+        {
+          "version": "1.2.11",
+          "publishTimestamp": 1796378075,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "b43e94cc388e73f84f99c135c7691a278371837c"
+          }
+        },
+        {
+          "version": "1.2.10",
+          "publishTimestamp": 1796105485,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "1ba60b3d0c085a07fa0e5e573381715b43a0e360"
+          }
+        },
+        {
+          "version": "1.2.9",
+          "publishTimestamp": 1795693644,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "2e3391767d6aacefc57dcc446b44404ae27c38c6"
+          }
+        },
+        {
+          "version": "1.2.8",
+          "publishTimestamp": 1795631755,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "a866422a4223908065e8992c0222f073237045b3"
+          }
+        },
+        {
+          "version": "1.2.6",
+          "publishTimestamp": 1795631002,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "422635c5c5759c2eb82137bb2a62883b6e7b93ce"
+          }
+        },
+        {
+          "version": "1.2.5",
+          "publishTimestamp": 1795447922,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "a5402ac5bc2eb7ba7a8bb41500a7799040634ce7"
+          }
+        },
+        {
+          "version": "1.2.4",
+          "publishTimestamp": 1795238141,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "3a8bb56ce9aa1ed4df17f7ef4e906a5c0a4053ff"
+          }
+        },
+        {
+          "version": "1.2.3",
+          "publishTimestamp": 1795218392,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "183feb381d6df070bd3e495bb1c2d2b350687a79"
+          }
+        },
+        {
+          "version": "1.2.2",
+          "publishTimestamp": 1795170909,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "ccf242441b7c3b1242dacab75d922bf765aaf6ff"
+          }
+        },
+        {
+          "version": "1.2.1",
+          "publishTimestamp": 1795163832,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "4c74646fa199b13b38ee204b4e917bc6640d8088"
+          }
+        },
+        {
+          "version": "1.2.0",
+          "publishTimestamp": 1795161377,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "c5eb6f518d7dd057b544939df4b46b707ca81a6d"
+          }
+        },
+        {
+          "version": "1.1.9",
+          "publishTimestamp": 1795003299,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "82655f15534e11925246326c97ce2c135ff936bf"
+          }
+        },
+        {
+          "version": "1.1.8",
+          "publishTimestamp": 1795001822,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "ab61ee0c26c9b34848c81889b0799700533aa1b2"
+          }
+        },
+        {
+          "version": "1.1.7",
+          "publishTimestamp": 1795000453,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "4f358d3563f90192ca0eb02940fb019fff8bd87e"
+          }
+        },
+        {
+          "version": "1.1.6",
+          "publishTimestamp": 1794993928,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "f9000e170e17c05327cea9c8ade9a998d6ee2e38"
+          }
+        },
+        {
+          "version": "1.1.5",
+          "publishTimestamp": 1794988413,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "3c25e1a6df411463a781618a19163f1c383e8cf2"
+          }
+        },
+        {
+          "version": "1.1.4",
+          "publishTimestamp": 1794987453,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "59cd3a6a34324fbf2e12fb0631b2c0fc5c2973fd"
+          }
+        },
+        {
+          "version": "1.1.3",
+          "publishTimestamp": 1794954142,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "3d2db87731d8b269a4dd8d3e25b5eba41822e90e"
+          }
+        },
+        {
+          "version": "1.1.1",
+          "publishTimestamp": 1794927496,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "ebf4bfe76065759edf0f98322e1ca643ee57b527"
+          }
+        },
+        {
+          "version": "1.1.0",
+          "publishTimestamp": 1794927058,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "ee04a49849a11ab10642e93c463ad02c0cdae5b6"
+          }
+        },
+        {
+          "version": "1.0.7",
+          "publishTimestamp": 1794669105,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "136271dd3e31d4c845fb6965618b29ecec90f88c"
+          }
+        },
+        {
+          "version": "1.0.4",
+          "publishTimestamp": 1794582130,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "b69cf4d4da9afeb587dc1b5a792de9c3d211c26c"
+          }
+        },
+        {
+          "version": "1.0.3",
+          "publishTimestamp": 1794550505,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "5132dec19adc5d0fd82154c8e41d55dd6b198baa"
+          }
+        },
+        {
+          "version": "1.0.2",
+          "publishTimestamp": 1794534553,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "7f36fd0190d9b80db3aedc03bb0c34b198eda37a"
+          }
+        },
+        {
+          "version": "1.0.1",
+          "publishTimestamp": 1794533909,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "958f67ddcee4ef060ad9906fb3fdda48d664a089"
+          }
+        },
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1794531009,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "6e45f9700adea29a0db5d963fd798c3990cce961"
+          }
+        }
+      ]
+    }
+  ]
+}

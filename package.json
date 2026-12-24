@@ -23,6 +23,7 @@
     "lib/index.js",
     "lib/client.js",
     "cordis.patch.yml",
+    "market",
     "icon.svg",
     "README.md",
     "CHANGELOG.md",

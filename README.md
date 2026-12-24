@@ -36,13 +36,15 @@
 | <img src="https://raw.githubusercontent.com/xiaobaga281/dsh-effort-mosaic/main/docs/rails-hud.png" alt="三套风格同屏" width="100%"> | <img src="https://raw.githubusercontent.com/xiaobaga281/dsh-effort-mosaic/main/docs/accent-hud.png" alt="换强调色后的颜色流转" width="100%"> |
 | <img src="https://raw.githubusercontent.com/xiaobaga281/dsh-effort-mosaic/main/docs/drag-hud.png" alt="拖拽形变" width="100%"> | <img src="https://raw.githubusercontent.com/xiaobaga281/dsh-effort-mosaic/main/docs/shapes-hud.png" alt="五种滑块与玻璃" width="100%"> |
 
-## 安装
+## 安装与更新
+
+DSH 插件市场索引 [`market/index.json`](./market/index.json) 以 GitHub 固定提交为安装与更新来源，不再依赖 npm。
 
 ```sh
-dsh plugin --profile web add dsh-effort-mosaic
+dsh plugin --profile web add github:xiaobaga281/dsh-effort-mosaic
 ```
 
-桌面端：设置 → 插件 → 添加插件，填 `dsh-effort-mosaic` 或仓库地址 `https://github.com/xiaobaga281/dsh-effort-mosaic`。
+桌面端：设置 → 插件 → 添加插件，填仓库地址 `https://github.com/xiaobaga281/dsh-effort-mosaic`。
 卸载：`dsh plugin --profile web remove dsh-effort-mosaic`。
 
 **要求**：DSH Desktop `0.2.1-rc.3` 及以上。零运行时依赖、无构建步骤；改过 `lib/client.js` 必须**整进程重启**才生效（宿主按 bundle 计算 `rev`，只刷新页面会继续请求旧版本）。
@@ -99,11 +101,13 @@ dsh plugin --profile web add dsh-effort-mosaic
 ```
 lib/client.js        全部客户端实现（无构建步骤）
 lib/index.js         宿主侧：设置路由 + 落盘到 $DSH_HOME/plugin-data/
+market/index.json    DSH 插件市场索引（GitHub 固定提交来源）
+market/icon.svg      市场索引图标
 cordis.patch.yml     host 图里插入的那一行
 icon.svg             插件图标
 ```
 
-`npm publish` 只带 `package.json` 的 `files` 白名单；宣传图生成器与诊断脚本不随插件发布。
+`npm publish` 与打包都只带 `package.json` 的 `files` 白名单（已包含 `market/`）；宣传图生成器与诊断脚本不随插件发布。
 
 ## 更新日志
 
