@@ -323,6 +323,16 @@ h1 em{font-style:normal;color:#7da6ff}
 .stage-vars{display:flex;justify-content:center}
 .foot{position:absolute;left:64px;bottom:36px;font-size:12.5px;color:#667793;letter-spacing:.02em}
 .foot b{color:#93a8c9;font-weight:500}
+/* 静态宣传图专用（运行时已改用 Canvas） */
+.dem-cell{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:0}
+.dem-track[data-rail='codex'] .dem-codex-dust i{position:absolute;inset:0;display:block;animation:demCodexDust calc(var(--dur,4.6s) / var(--dem-neon-speed,1)) linear var(--delay,0s) infinite;animation-play-state:paused}
+.dem-track[data-rail='codex'] .dem-codex-dust i::before{content:'';position:absolute;left:100%;top:var(--y,50%);width:var(--sz,1.1px);height:var(--sz,1.1px);border-radius:50%;background:#fff;transform:translate(-50%,-50%);animation-play-state:paused}
+.dem-track[data-rail='codex'] .dem-codex-dust i.dem-codex-star--micro::before{box-shadow:0 0 2px rgba(215,210,255,.65);animation:demCodexTwinkle var(--tw,2.4s) ease-in-out var(--td,0s) infinite;animation-play-state:paused}
+.dem-track[data-rail='codex'] .dem-codex-dust i.dem-codex-star--spark::before{box-shadow:0 0 3.5px .5px rgba(255,255,255,.82),0 0 6px 1px rgba(196,174,255,.52);animation:demCodexSpark var(--tw,2s) ease-in-out var(--td,0s) infinite;animation-play-state:paused}
+.dem-track[data-rail='codex'][data-max='1'] .dem-codex-dust i,.dem-track[data-rail='codex'][data-max='1'] .dem-codex-dust i::before{animation-play-state:running}
+@keyframes demCodexDust{from{transform:translateX(0)}to{transform:translateX(-105%)}}
+@keyframes demCodexTwinkle{0%,100%{opacity:.24;transform:translate(-50%,-50%) scale(.74)}50%{opacity:.96;transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes demCodexSpark{0%,100%{opacity:.32;transform:translate(-50%,-50%) scale(.7)}45%{opacity:1;transform:translate(-50%,-50%) scale(1.16)}}
 `;
 
 function doc(o) {

@@ -1,16 +1,27 @@
 <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- 左侧散开的马赛克粒子：越靠近滑块越大越密 -->
-  <rect x="4.7" y="16.9" width="2.2" height="2.2" rx="0.55" fill="url(#mosaic)"/>
-  <rect x="8.2" y="16.5" width="3" height="3" rx="0.75" fill="url(#mosaic)"/>
-  <rect x="12.6" y="16.1" width="3.8" height="3.8" rx="0.9" fill="url(#mosaic)"/>
-  <!-- 轨道 -->
-  <rect x="15.6" y="16.2" width="15.8" height="3.6" rx="1.8" fill="url(#mosaic)" opacity="0.5"/>
-  <!-- 滑块：贴住轨道右端（最高档） -->
-  <rect x="21.8" y="10.3" width="9.6" height="15.4" rx="4.8" fill="url(#mosaic)"/>
   <defs>
-    <linearGradient id="mosaic" x1="18" y1="9" x2="18" y2="27" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#54ECE7"/>
-      <stop offset="1" stop-color="#658EFF"/>
+    <linearGradient id="dsh_effort_main" x1="6" y1="11" x2="30" y2="27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7AC2FF" />
+      <stop offset="1" stop-color="#4A65E8" />
+    </linearGradient>
+    <linearGradient id="dsh_effort_accent" x1="8.8" y1="19.5" x2="19.2" y2="19.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A797FC" />
+      <stop offset="1" stop-color="#658EFF" />
+    </linearGradient>
+    <linearGradient id="dsh_effort_spark" x1="23" y1="5" x2="29" y2="11.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7AC2FF" />
+      <stop offset="1" stop-color="#A797FC" />
     </linearGradient>
   </defs>
+  <!-- 思考星芒（呼应 DSH 官方星标元素） -->
+  <path d="M26.2 4.8L27.1 7.3L29.6 8.2L27.1 9.1L26.2 11.6L25.3 9.1L22.8 8.2L25.3 7.3Z" fill="url(#dsh_effort_spark)" />
+  <circle cx="20.6" cy="8.6" r="1.15" fill="#7AC2FF" fill-opacity="0.72" />
+  <!-- DSH 标准蓝紫描边玻璃胶囊轨道 -->
+  <rect x="5" y="12.5" width="26" height="14" rx="7" fill="url(#dsh_effort_main)" fill-opacity="0.14" stroke="url(#dsh_effort_main)" stroke-width="2.6" />
+  <!-- 左侧递进思考强度光柱 -->
+  <rect x="8.8" y="18.3" width="2.4" height="2.4" rx="0.9" fill="url(#dsh_effort_accent)" fill-opacity="0.58" />
+  <rect x="12.6" y="17.3" width="2.5" height="4.4" rx="1.1" fill="url(#dsh_effort_accent)" fill-opacity="0.82" />
+  <rect x="16.5" y="16.3" width="2.6" height="6.4" rx="1.2" fill="url(#dsh_effort_accent)" />
+  <!-- 右端晶白滑块 -->
+  <rect x="20.8" y="15.5" width="8" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.96" />
 </svg>
