@@ -1,8 +1,8 @@
 {
   "format": 1,
   "title": {
-    "en": "Effort Mosaic Index",
-    "zh": "推理等级滑轨插件索引"
+    "en": "Effort Track Index",
+    "zh": "思考滑轨插件索引"
   },
   "description": {
     "en": "Plugin index for dsh-effort-mosaic. Every version is installed and updated from a pinned GitHub commit, without relying on npm.",
@@ -42,12 +42,12 @@
     {
       "name": "dsh-effort-mosaic",
       "title": {
-        "en": "Effort Mosaic",
-        "zh": "推理等级滑轨"
+        "en": "Effort Track",
+        "zh": "思考滑轨"
       },
       "description": {
-        "en": "Replaces the DSH model-menu reasoning-effort row with a continuous track in three switchable styles: Mosaic, Neon (Stardust & Mobius), and Harness.",
-        "zh": "把 DSH 模型菜单里的推理等级档位换成一条交互式滑轨：马赛克粒子墙与激光点阵、霓虹流光星尘与紫韵莫比乌斯、编排节点甩浪与波峰符号，三套风格可切换。"
+        "en": "Replaces the reasoning-effort row in the DSH model menu with an interactive track featuring Mosaic (particle wall & laser matrix), Neon (stardust & purple Mobius with three max backgrounds), and Harness (node wave & crest symbols).",
+        "zh": "把 DSH 模型菜单里的推理等级档位换成一条交互式滑轨：马赛克粒子墙与激光点阵、霓虹流光星尘与紫韵莫比乌斯（纯净深紫 / 星云微星 / 星云星轨）、编排节点甩浪与波峰符号，三套风格可自由切换。"
       },
       "icon": "icon.svg",
       "author": "xiaobaga281",
@@ -64,6 +64,15 @@
         ]
       },
       "versions": [
+        {
+          "version": "1.3.5",
+          "publishTimestamp": 1798199844,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xiaobaga281/dsh-effort-mosaic",
+            "commit": "1680569498ae153d78941079c1549ef6d626c180"
+          }
+        },
         {
           "version": "1.3.4",
           "publishTimestamp": 1798067506,
